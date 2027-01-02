@@ -1697,5 +1697,14 @@ render();
 <script>
 (function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.createElement('div');d.id='romania-celebration';d.innerHTML='<div class="word">ROMANIA</div><div class="line"></div>';for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.animationDelay=(Math.random()*0.8)+'s';p.style.background=['#d4af37','#fff2b0','#10b981','#ffffff'][i%4];p.style.width=(5+Math.random()*6)+'px';p.style.height=(9+Math.random()*10)+'px';d.appendChild(p)}document.body.appendChild(d);setTimeout(function(){d.remove()},3600)}catch(e){}})();
 </script>
-</body>
+<style>.romania-share{position:fixed;inset-inline-end:18px;bottom:92px;z-index:50;border:1px solid rgba(201,164,92,.8);background:#101410;color:#f3ecdd;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45)}.lesson-search{width:100%;margin-top:20px;padding:14px 16px;border-radius:14px;border:1px solid rgba(201,164,92,.55);background:#101410;color:#f3ecdd;font-size:16px}</style>
+<script>
+(function(){
+ var b=document.createElement('button');b.className='romania-share';b.textContent='مشاركة التطبيق';
+ b.onclick=function(){var data={title:'ROMANIA | إبراهيم رجب',text:'كنت أقامر وأظنه تداول — الجزء الأول مجانًا',url:'https://romaniaibrahimragab.github.io/'};if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='اتنسخ الرابط';setTimeout(function(){b.textContent='مشاركة التطبيق'},1800)}};
+ document.body.appendChild(b);
+ function addSearch(){var list=document.querySelector('.lesson-list');if(!list||document.querySelector('.lesson-search'))return;var input=document.createElement('input');input.className='lesson-search';input.type='search';input.placeholder='ابحث في الدروس…';list.parentNode.insertBefore(input,list);input.addEventListener('input',function(){var q=input.value.trim();list.querySelectorAll('li').forEach(function(li){li.style.display=li.textContent.includes(q)?'':'none'})})}
+ new MutationObserver(addSearch).observe(document.body,{childList:true,subtree:true});addSearch();
+})();
+</script></body>
 </html>

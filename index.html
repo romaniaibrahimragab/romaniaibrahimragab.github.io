@@ -1713,7 +1713,6 @@ var quiz=[{q:'قبل دخول أي صفقة، أول حاجة تحددها؟',a:
 function add(){var main=document.getElementById('main');if(!main||!main.querySelector('.progress-card')||main.querySelector('.romania-extra'))return;
 var day=Math.floor(Date.now()/86400000);
 var html='<section class="romania-extra"><small>اقتباس اليوم</small><p>“'+quotes[day%quotes.length]+'”</p><small>IBRAHIM RAGAB</small></section>';
-html+='<section class="romania-extra"><small>عن المؤلف</small><p><b>إبراهيم رجب الخولي</b> — مؤلف «كنت أقامر وأظنه تداول». كتب الكتاب بعد الخسارة عشان يعلّم التداول من الصفر وينقل القارئ من عقلية المقامرة لعقلية المتداول.</p></section>';
 html+='<section class="romania-extra" id="romaniaQuiz"><small>اختبر نفسك</small><p id="quizQ"></p><div id="quizA"></div><p id="quizR"></p></section>';
 main.insertAdjacentHTML('beforeend',html);
 var i=0,score=0;function show(){var q=quiz[i];document.getElementById('quizQ').textContent=(i+1)+' من '+quiz.length+': '+q.q;var box=document.getElementById('quizA');box.innerHTML='';q.a.forEach(function(a,j){var b=document.createElement('button');b.textContent=a;b.onclick=function(){if(j===q.c){score++;b.className='correct'}else b.className='wrong';setTimeout(function(){i++;if(i<quiz.length)show();else{document.getElementById('quizQ').textContent='نتيجتك: '+score+' من '+quiz.length;box.innerHTML='';document.getElementById('quizR').textContent=score===3?'ممتاز، إنت ماشي بعقلية متداول.':'راجع الدروس وحاول تاني.'}},650)};box.appendChild(b)})}show();}
